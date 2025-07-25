@@ -2,7 +2,6 @@
 
 {
     imports = [
-        
         ./nixbox-system-packages.nix
         ./hardware-configuration.nix
     ];
@@ -32,7 +31,6 @@
 
         loader = {
             timeout = 0;
-            systemd-boot.enable = true;
             efi = {
                 canTouchEfiVariables = true;
                 efiSysMountPoint = "/boot";
@@ -123,6 +121,7 @@
         linux-enable-ir-emitter.enable = true;
 
         gvfs.enable = true;
+
         udisks2.enable = true;
 
         displayManager = {
@@ -139,8 +138,6 @@
 			];
             gdm.enable = true;
             defaultSession = "niri";
-            autoLogin.user = "rajveer";
-            autoLogin.enable = false;
         };
 
         xserver = {

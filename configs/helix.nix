@@ -97,7 +97,6 @@ in
 				lua-language-server.config.Lua.completion.callSnippet = "Replace";
 			};
 
-			# Formatting is manual (:format), matching conform's <leader>f in Neovim.
 			language = [
 				{
 					name = "python";

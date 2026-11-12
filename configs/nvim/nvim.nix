@@ -33,6 +33,7 @@
 			gnumake
 			gcc
 			imagemagick
+			nodejs_24 # pele.nvim needs Node 22+ and npm for its build step
 
 			# Python project and virtual-environment management
 			uv

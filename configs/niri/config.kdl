@@ -208,3 +208,8 @@ window-rule {
     geometry-corner-radius 0
     clip-to-geometry true
 }
+
+// Keep niri off the NVIDIA dGPU so supergfxd can unload it without a logout
+debug {
+    ignore-drm-device "/dev/dri/by-path/pci-0000:65:00.0-render"
+}

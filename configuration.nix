@@ -54,7 +54,10 @@
         kernelPackages = pkgs.linuxPackages_latest;
 
         kernel.sysctl = {
-            "vm.swappiness" = 180;
+            "vm.swappiness" = 20;
+            "vm.page-cluster" = 0;
+            "vm.watermark_boost_factor" = 0;
+            "vm.vfs_cache_pressure" = 50;
         };
     };
 

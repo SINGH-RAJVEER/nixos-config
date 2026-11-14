@@ -126,6 +126,17 @@
         udisks2.enable = true;
 
         displayManager = {
+			sessionPackages = [
+				(pkgs.runCommand "niri-fork-session" {
+					passthru.providedSessions = [ "niri-fork" ];
+				} ''
+					mkdir -p $out/share/wayland-sessions
+					printf '%s\n' '[Desktop Entry]' 'Name=Niri Fork' \
+						'Comment=Niri fork with DRM hotplug fixes' \
+						'Exec=${inputs.niri.packages.${pkgs.stdenv.hostPlatform.system}.niri-fork}/bin/niri --session' \
+						'Type=Application' 'DesktopNames=niri' > $out/share/wayland-sessions/niri-fork.desktop
+				'')
+			];
             gdm.enable = true;
             defaultSession = "niri";
             autoLogin.user = "rajveer";

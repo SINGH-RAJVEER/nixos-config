@@ -34,11 +34,6 @@
 			inputs.nixpkgs.follows = "nixpkgs";
 		};
 
-		llm-agents = {
-			url = "github:numtide/llm-agents.nix";
-			inputs.nixpkgs.follows = "nixpkgs";
-		};
-
 		nixbox = {
 			url = "github:SINGH-RAJVEER/nixbox/dev";
 			inputs.nixpkgs.follows = "nixpkgs";
@@ -51,6 +46,21 @@
 
 		delta-nix = {
 			url = "github:zed-industries/delta-nix";
+			inputs.nixpkgs.follows = "nixpkgs";
+		};
+
+		nix-claude-code = {
+			url = "github:ryoppippi/nix-claude-code";
+			inputs.nixpkgs.follows = "nixpkgs";
+		};
+
+		niri = {
+			url = "github:SINGH-RAJVEER/niri";
+			inputs.nixpkgs.follows = "nixpkgs";
+		};
+
+		noxi = {
+			url = "github:SINGH-RAJVEER/noxi";
 			inputs.nixpkgs.follows = "nixpkgs";
 		};
 	};

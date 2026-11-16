@@ -10,6 +10,14 @@
         experimental-features = [ "nix-command" "flakes" ];
         auto-optimise-store = true;
         trusted-users = [ "root" "@wheel" ];
+        max-jobs = 3;
+        cores = 8;
+    };
+
+    # Cap build memory so large builds cannot push the desktop into disk swap.
+    systemd.services.nix-daemon.serviceConfig = {
+        MemoryHigh = "9G";
+        MemoryMax = "11G";
     };
 
     boot = {

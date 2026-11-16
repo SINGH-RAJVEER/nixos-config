@@ -38,6 +38,7 @@
 		pkgs.zellij
 		# nixbox:packages:end
 		# nixbox:flake-packages:start
+		inputs.ardia.packages.${pkgs.stdenv.hostPlatform.system}.default # github:SINGH-RAJVEER/ardia-flake
 		inputs.nixbox.packages.${pkgs.stdenv.hostPlatform.system}.nixbox-cli-nightly # github:SINGH-RAJVEER/nixbox
 		inputs.nixbox.packages.${pkgs.stdenv.hostPlatform.system}.nixbox-nightly # github:SINGH-RAJVEER/nixbox
 		inputs.nixbox.packages.${pkgs.stdenv.hostPlatform.system}.nixbox-tui-nightly # github:SINGH-RAJVEER/nixbox

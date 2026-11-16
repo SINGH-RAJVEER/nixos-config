@@ -1,5 +1,25 @@
 {
   "nodes": {
+    "ardia": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1794858143,
+        "narHash": "sha256-9BSjmAxqGsA2t9yLQod9N68Yi1rGLy5PnifZajKSx8A=",
+        "owner": "SINGH-RAJVEER",
+        "repo": "ardia-flake",
+        "rev": "97c0d17150dc47cc306aca7b2ff0a5b562e943bf",
+        "type": "github"
+      },
+      "original": {
+        "owner": "SINGH-RAJVEER",
+        "repo": "ardia-flake",
+        "type": "github"
+      }
+    },
     "bun2nix": {
       "inputs": {
         "flake-parts": [
@@ -861,6 +881,7 @@
     },
     "root": {
       "inputs": {
+        "ardia": "ardia",
         "delta-nix": "delta-nix",
         "helium-browser": "helium-browser",
         "home-manager": "home-manager",

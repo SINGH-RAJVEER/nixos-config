@@ -68,6 +68,11 @@
 			url = "github:lukasl-dev/pi.nix";
 			inputs.nixpkgs.follows = "nixpkgs";
 		};
+
+		ardia = {
+			url = "github:SINGH-RAJVEER/ardia-flake";
+			inputs.nixpkgs.follows = "nixpkgs";
+		};
 	};
 
 	outputs = { self, nixpkgs, home-manager, lanzaboote, ... }@inputs: {

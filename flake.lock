@@ -783,11 +783,11 @@
         "rust-overlay": "rust-overlay_2"
       },
       "locked": {
-        "lastModified": 1794658506,
-        "narHash": "sha256-3OU+72wzIiiCE8ahxQ2O4e+LRMp2ruT6lq7VL+1QkMM=",
+        "lastModified": 1794858298,
+        "narHash": "sha256-aHeqkcd8s7Dyp7xVM1z/ismHxClrY6XE7s8+F8/KhVA=",
         "owner": "SINGH-RAJVEER",
         "repo": "noxi",
-        "rev": "105908264695ce4d34266824c844d00bf3ccc41d",
+        "rev": "23c45f37464129d9c262381ff65530f294108cd0",
         "type": "github"
       },
       "original": {

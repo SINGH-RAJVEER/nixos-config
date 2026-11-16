@@ -4,6 +4,8 @@
     programs.nushell = {
         enable = true;
 
+        loadSessionVariables = true;
+
         extraEnv = ''
             $env.PROMPT_INDICATOR_VI_NORMAL = " "
             $env.PROMPT_INDICATOR_VI_INSERT = ""

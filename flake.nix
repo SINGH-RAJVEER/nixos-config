@@ -63,6 +63,11 @@
 			url = "github:SINGH-RAJVEER/noxi";
 			inputs.nixpkgs.follows = "nixpkgs";
 		};
+
+		pi = {
+			url = "github:lukasl-dev/pi.nix";
+			inputs.nixpkgs.follows = "nixpkgs";
+		};
 	};
 
 	outputs = { self, nixpkgs, home-manager, lanzaboote, ... }@inputs: {

@@ -209,7 +209,8 @@ window-rule {
     clip-to-geometry true
 }
 
-// Keep niri off the NVIDIA dGPU so supergfxd can unload it without a logout
+// Render the desktop on AMD and leave NVIDIA available to offloaded apps.
 debug {
-    ignore-drm-device "/dev/dri/by-path/pci-0000:65:00.0-render"
+	render-drm-device "/dev/dri/by-path/pci-0000:66:00.0-render"
+	ignore-drm-device "/dev/dri/by-path/pci-0000:65:00.0-render"
 }

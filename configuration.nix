@@ -11,10 +11,9 @@
         auto-optimise-store = true;
         trusted-users = [ "root" "@wheel" ];
         max-jobs = 3;
-        cores = 8;
+        cores = 6;
     };
 
-    # Cap build memory so large builds cannot push the desktop into disk swap.
     systemd.services.nix-daemon.serviceConfig = {
         MemoryHigh = "9G";
         MemoryMax = "11G";
@@ -58,13 +57,6 @@
         ];
 
         kernelPackages = pkgs.linuxPackages_latest;
-
-        kernel.sysctl = {
-            "vm.swappiness" = 20;
-            "vm.page-cluster" = 0;
-            "vm.watermark_boost_factor" = 0;
-            "vm.vfs_cache_pressure" = 50;
-        };
     };
 
     zramSwap = {

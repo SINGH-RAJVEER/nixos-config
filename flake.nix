@@ -64,13 +64,13 @@
 			inputs.nixpkgs.follows = "nixpkgs";
 		};
 
-		pi = {
-			url = "github:lukasl-dev/pi.nix";
+		vsr-player = {
+			url = "github:SINGH-RAJVEER/vsr-player";
 			inputs.nixpkgs.follows = "nixpkgs";
 		};
 
-		ardia = {
-			url = "github:SINGH-RAJVEER/ardia-flake";
+		ladybird = {
+			url = "github:SINGH-RAJVEER/ladybird";
 			inputs.nixpkgs.follows = "nixpkgs";
 		};
 	};

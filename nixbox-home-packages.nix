@@ -3,6 +3,7 @@
 {
 	home.packages = [
 		# nixbox:packages:start
+		pkgs.antigravity-cli
 		pkgs.bat
 		pkgs.brightnessctl
 		pkgs.codex
@@ -19,9 +20,9 @@
 		pkgs.lmstudio
 		pkgs.mission-center
 		pkgs.mpv
-		pkgs.networkmanagerapplet
 		pkgs.obsidian
 		pkgs.onlyoffice-desktopeditors
+		pkgs.opencode
 		pkgs.openssl
 		pkgs.pavucontrol
 		pkgs.pcmanfm
@@ -30,7 +31,6 @@
 		pkgs.ripgrep
 		pkgs.seahorse
 		pkgs.spotify
-		pkgs.steam
 		pkgs.thunderbird
 		pkgs.tor-browser
 		pkgs.xwayland-satellite
@@ -38,13 +38,13 @@
 		pkgs.zellij
 		# nixbox:packages:end
 		# nixbox:flake-packages:start
-		inputs.ardia.packages.${pkgs.stdenv.hostPlatform.system}.default # github:SINGH-RAJVEER/ardia-flake
+		inputs.ladybird.packages.${pkgs.stdenv.hostPlatform.system}.ladybird # github:SINGH-RAJVEER/ladybird
 		inputs.nixbox.packages.${pkgs.stdenv.hostPlatform.system}.nixbox-cli-nightly # github:SINGH-RAJVEER/nixbox
 		inputs.nixbox.packages.${pkgs.stdenv.hostPlatform.system}.nixbox-nightly # github:SINGH-RAJVEER/nixbox
 		inputs.nixbox.packages.${pkgs.stdenv.hostPlatform.system}.nixbox-tui-nightly # github:SINGH-RAJVEER/nixbox
 		inputs.noxi.packages.${pkgs.stdenv.hostPlatform.system}.noxi # github:SINGH-RAJVEER/noxi
+		inputs.vsr-player.packages.${pkgs.stdenv.hostPlatform.system}.vsr-player # github:SINGH-RAJVEER/vsr-player
 		inputs.nix-t3code.packages.${pkgs.stdenv.hostPlatform.system}.t3code # github:limwa/nix-t3code
-		inputs.pi.packages.${pkgs.stdenv.hostPlatform.system}.default # github:lukasl-dev/pi.nix
 		inputs.noctalia.packages.${pkgs.stdenv.hostPlatform.system}.default # github:noctalia-dev/noctalia
 		inputs.helium-browser.packages.${pkgs.stdenv.hostPlatform.system}.default # github:oxcl/nix-flake-helium-browser
 		inputs.nix-claude-code.packages.${pkgs.stdenv.hostPlatform.system}.latest # github:ryoppippi/nix-claude-code

@@ -2,6 +2,7 @@
 
 {
     imports = [
+        ./nixbox-system-settings.nix
         ./nixbox-system-packages.nix
         ./hardware-configuration.nix
     ];
@@ -228,8 +229,6 @@
         firewall.enable = true;
         networkmanager.enable = true;
     };
-
-    time.timeZone = "Asia/Kolkata";
 
     users.users.rajveer = {
         isNormalUser = true;

@@ -66,7 +66,30 @@
         memoryPercent = 50;
     };
 
-    powerManagement.enable = true;
+	powerManagement = {
+		enable = true;
+		resumeCommands = ''
+			${config.systemd.package}/bin/systemctl --no-block restart power-source-profile.service
+		'';
+	};
+
+	systemd.services.power-source-profile = {
+		description = "Select the power profile for the current power source";
+		wantedBy = [ "graphical.target" ];
+		requires = [ "power-profiles-daemon.service" ];
+		after = [ "power-profiles-daemon.service" ];
+		serviceConfig.Type = "oneshot";
+		script = ''
+			ac_status=0
+			${config.systemd.package}/bin/systemd-ac-power || ac_status=$?
+			case "$ac_status" in
+				0) profile=performance ;;
+				1) profile=power-saver ;;
+				*) exit "$ac_status" ;;
+			esac
+			exec ${config.services.power-profiles-daemon.package}/bin/powerprofilesctl set "$profile"
+		'';
+	};
 
     hardware = {
         enableAllFirmware = true;
@@ -179,6 +202,10 @@
             criticalPowerAction = "PowerOff";
             allowRiskyCriticalPowerAction = true;
         };
+
+		udev.extraRules = ''
+			ACTION=="change", SUBSYSTEM=="power_supply", ENV{POWER_SUPPLY_ONLINE}=="[01]", ENV{POWER_SUPPLY_SCOPE}!="Device", RUN+="${config.systemd.package}/bin/systemctl --no-block restart power-source-profile.service"
+		'';
 
         logind.settings.Login = {
             HandleLidSwitch = "suspend";

@@ -328,26 +328,6 @@
         "type": "github"
       }
     },
-    "ladybird": {
-      "inputs": {
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1795678847,
-        "narHash": "sha256-9qV2OMubLi14nc4TSx3DEDIM/Ey8vglnD5nhFxbtTDg=",
-        "owner": "SINGH-RAJVEER",
-        "repo": "ladybird",
-        "rev": "0a5b0d9ccb9c52f1848e22c74c101097d4a48218",
-        "type": "github"
-      },
-      "original": {
-        "owner": "SINGH-RAJVEER",
-        "repo": "ladybird",
-        "type": "github"
-      }
-    },
     "lanzaboote": {
       "inputs": {
         "crane": "crane",
@@ -369,26 +349,6 @@
         "owner": "nix-community",
         "ref": "v1.1.0",
         "repo": "lanzaboote",
-        "type": "github"
-      }
-    },
-    "niri": {
-      "inputs": {
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1795593026,
-        "narHash": "sha256-iO/ZkqoRc47qbg9WuDPraO5J33DDrg5mboEXWR0BFRE=",
-        "owner": "SINGH-RAJVEER",
-        "repo": "niri",
-        "rev": "fbc43b587e0ee149230f945e259bea93f4ac5c18",
-        "type": "github"
-      },
-      "original": {
-        "owner": "SINGH-RAJVEER",
-        "repo": "niri",
         "type": "github"
       }
     },
@@ -735,9 +695,7 @@
         "delta-nix": "delta-nix",
         "helium-browser": "helium-browser",
         "home-manager": "home-manager",
-        "ladybird": "ladybird",
         "lanzaboote": "lanzaboote",
-        "niri": "niri",
         "nix-claude-code": "nix-claude-code",
         "nix-t3code": "nix-t3code",
         "nixbox": "nixbox",
@@ -745,7 +703,6 @@
         "noctalia": "noctalia",
         "noxi": "noxi",
         "sidra": "sidra",
-        "vsr-player": "vsr-player",
         "zen-browser": "zen-browser"
       }
     },
@@ -862,26 +819,6 @@
       "original": {
         "owner": "limwa",
         "repo": "nix-flake-utils",
-        "type": "github"
-      }
-    },
-    "vsr-player": {
-      "inputs": {
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1795540409,
-        "narHash": "sha256-a+ZaYOIWpj6OSb/QVwliajxLrMAa40Vr3K40GVfBvwE=",
-        "owner": "SINGH-RAJVEER",
-        "repo": "vsr-player",
-        "rev": "f736225dcf2b06b4ca4cba5da18ac6b1a8633ebc",
-        "type": "github"
-      },
-      "original": {
-        "owner": "SINGH-RAJVEER",
-        "repo": "vsr-player",
         "type": "github"
       }
     },

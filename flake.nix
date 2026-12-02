@@ -54,23 +54,8 @@
 			inputs.nixpkgs.follows = "nixpkgs";
 		};
 
-		niri = {
-			url = "github:SINGH-RAJVEER/niri";
-			inputs.nixpkgs.follows = "nixpkgs";
-		};
-
 		noxi = {
 			url = "github:SINGH-RAJVEER/noxi";
-			inputs.nixpkgs.follows = "nixpkgs";
-		};
-
-		vsr-player = {
-			url = "github:SINGH-RAJVEER/vsr-player";
-			inputs.nixpkgs.follows = "nixpkgs";
-		};
-
-		ladybird = {
-			url = "github:SINGH-RAJVEER/ladybird";
 			inputs.nixpkgs.follows = "nixpkgs";
 		};
 	};

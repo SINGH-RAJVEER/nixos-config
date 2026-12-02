@@ -2,7 +2,6 @@
 
 {
     imports = [
-        
         ./nixbox-home-packages.nix
         ./configs/starship.nix
         ./configs/nvim/nvim.nix

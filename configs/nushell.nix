@@ -137,9 +137,6 @@
             jp = "jj git push --bookmark";
             jsq = "jj squash";
 
-            # Podman
-            docker = "podman";
-
             # opencode
             oc = "opencode";
 

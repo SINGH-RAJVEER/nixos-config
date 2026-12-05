@@ -13,5 +13,6 @@
 	services.power-profiles-daemon.enable = true;
 	services.smartd.enable = true;
 	system.autoUpgrade.enable = true;
+	virtualisation.podman.dockerCompat = true;
 	# nixbox:settings:end
 }

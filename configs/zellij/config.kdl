@@ -283,6 +283,7 @@ web_client {
 	font "monospace"
 }
 
+theme "default"
 simplified_ui true
 default_layout "compact"
 default_mode "normal"

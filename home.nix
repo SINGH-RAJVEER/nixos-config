@@ -9,7 +9,7 @@
         ./configs/niri/niri.nix
         ./configs/ghostty.nix
         ./configs/nushell.nix
-        ./configs/zellij.nix
+        ./configs/zellij/zellij.nix
     ];
 
     home = {

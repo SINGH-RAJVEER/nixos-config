@@ -1,7 +1,6 @@
 { pkgs, ... }:
 
 let
-	# Broot draws on the terminal and returns the selected path to Helix.
 	treeConfig = (pkgs.formats.toml { }).generate "helix-broot.toml" {
 		modal = true;
 		default_flags = "-hi";
@@ -14,7 +13,6 @@ let
 		runtimeInputs = [ pkgs.broot ];
 		text = ''
 			selection=$(broot --conf ${treeConfig} "$PWD" < /dev/tty 2> /dev/tty) || selection=
-			# Broot restores the main screen on exit; return to Helix's alternate screen.
 			printf '\033[?1049h\033[?2004h' > /dev/tty
 			if [[ -n "$selection" ]]; then
 				printf '%s:1:1' "$selection"
@@ -26,7 +24,6 @@ let
 		":redraw"
 		":set mouse false"
 		":set mouse true"
-		# Cancelling prints no path. Clear :open's empty-path status message.
 		":echo ''"
 	];
 	leaderKeys = {
@@ -127,10 +124,13 @@ in
 					hidden = false;
 					git-ignore = false;
 				};
-				search = { smart-case = true; wrap-around = true; };
+
+				search = {
+					smart-case = true;
+					wrap-around = true;
+				};
+
 				inline-diagnostics.cursor-line = "hint";
-				# Match Neovim's hidden statusline contents. Helix still reserves the row.
-				statusline = { left = [ ]; center = [ ]; right = [ ]; };
 
 				indent-guides.render = true;
 
@@ -170,6 +170,7 @@ in
 					};
 				};
 			};
+
 			keys.select.space = leaderKeys;
 		};
 
@@ -184,7 +185,6 @@ in
 				lua-language-server.config.Lua.completion.callSnippet = "Replace";
 			};
 
-			# Neovim's tabstop/shiftwidth/expandtab defaults, with manual formatting.
 			language = map (language: {
 				indent = { tab-width = 4; unit = "    "; };
 			} // language) [
@@ -233,11 +233,6 @@ in
 				}
 				{
 					name = "css";
-					formatter = biomeFormatter [ ];
-					auto-format = false;
-				}
-				{
-					name = "graphql";
 					formatter = biomeFormatter [ ];
 					auto-format = false;
 				}

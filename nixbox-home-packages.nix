@@ -6,6 +6,7 @@
 		pkgs.antigravity-cli
 		pkgs.bat
 		pkgs.brightnessctl
+		pkgs.claude-code
 		pkgs.codex
 		pkgs.devenv
 		pkgs.exfatprogs
@@ -19,6 +20,7 @@
 		pkgs.lmstudio
 		pkgs.mission-center
 		pkgs.mpv
+		pkgs.noctalia
 		pkgs.obsidian
 		pkgs.onlyoffice-desktopeditors
 		pkgs.opencode
@@ -39,9 +41,7 @@
 		inputs.nixbox.packages.${pkgs.stdenv.hostPlatform.system}.nixbox-tui-nightly # github:SINGH-RAJVEER/nixbox
 		inputs.noxi.packages.${pkgs.stdenv.hostPlatform.system}.noxi # github:SINGH-RAJVEER/noxi
 		inputs.nix-t3code.packages.${pkgs.stdenv.hostPlatform.system}.t3code # github:limwa/nix-t3code
-		inputs.noctalia.packages.${pkgs.stdenv.hostPlatform.system}.default # github:noctalia-dev/noctalia
 		inputs.helium-browser.packages.${pkgs.stdenv.hostPlatform.system}.default # github:oxcl/nix-flake-helium-browser
-		inputs.nix-claude-code.packages.${pkgs.stdenv.hostPlatform.system}.latest # github:ryoppippi/nix-claude-code
 		inputs.delta-nix.packages.${pkgs.stdenv.hostPlatform.system}.delta # github:zed-industries/delta-nix
 		# nixbox:flake-packages:end
 	];

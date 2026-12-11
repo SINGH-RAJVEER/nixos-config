@@ -4,47 +4,44 @@
 		{ pkgs, ... }:
 		{
 			home.packages = [
+				pkgs.antigravity-cli
 				pkgs.bat
 				pkgs.brightnessctl
 				pkgs.claude-code
 				pkgs.codex
 				pkgs.devenv
-				pkgs.discord
 				pkgs.exfatprogs
 				pkgs.fd
 				pkgs.fzf
 				pkgs.gh
 				pkgs.git
+				pkgs.git-lfs
 				pkgs.hunk
 				pkgs.jujutsu
-				pkgs.libreoffice
 				pkgs.lmstudio
 				pkgs.mission-center
 				pkgs.mpv
+				pkgs.noctalia
 				pkgs.obsidian
 				pkgs.onlyoffice-desktopeditors
 				pkgs.opencode
-				pkgs.opencode-desktop
-				pkgs.openssl
 				pkgs.pavucontrol
 				pkgs.pcmanfm
 				pkgs.podman-desktop
 				pkgs.qbittorrent
 				pkgs.ripgrep
-				pkgs.seahorse
-				pkgs.steam
-				pkgs.t3code
 				pkgs.thunderbird
 				pkgs.tor-browser
 				pkgs.xwayland-satellite
+				pkgs.zed-editor-fhs
 				pkgs.zellij
-				inputs.nixbox.packages.${pkgs.stdenv.hostPlatform.system}.default # github:SINGH-RAJVEER/nixbox
-				inputs.nixbox.packages.${pkgs.stdenv.hostPlatform.system}.nixbox-cli # github:SINGH-RAJVEER/nixbox
-				inputs.nixbox.packages.${pkgs.stdenv.hostPlatform.system}.nixbox-tui # github:SINGH-RAJVEER/nixbox
-				inputs.noctalia.packages.${pkgs.stdenv.hostPlatform.system}.default # github:noctalia-dev/noctalia
-				inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system}.chatgpt # github:numtide/llm-agents.nix
-				inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system}.claude-desktop # github:numtide/llm-agents.nix
+				inputs.nixbox.packages.${pkgs.stdenv.hostPlatform.system}.nixbox-cli-nightly # github:SINGH-RAJVEER/nixbox
+				inputs.nixbox.packages.${pkgs.stdenv.hostPlatform.system}.nixbox-nightly # github:SINGH-RAJVEER/nixbox
+				inputs.nixbox.packages.${pkgs.stdenv.hostPlatform.system}.nixbox-tui-nightly # github:SINGH-RAJVEER/nixbox
+				inputs.noxi.packages.${pkgs.stdenv.hostPlatform.system}.noxi # github:SINGH-RAJVEER/noxi
+				inputs.nix-t3code.packages.${pkgs.stdenv.hostPlatform.system}.t3code # github:limwa/nix-t3code
 				inputs.helium-browser.packages.${pkgs.stdenv.hostPlatform.system}.default # github:oxcl/nix-flake-helium-browser
+				inputs.delta-nix.packages.${pkgs.stdenv.hostPlatform.system}.delta # github:zed-industries/delta-nix
 			];
 		};
 }

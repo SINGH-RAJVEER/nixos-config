@@ -61,6 +61,15 @@ let
 		] ++ extraArgs;
 	};
 
+	# nixfmt only indents with spaces and treats tabs in '' strings as content,
+	# so expand tabs first and convert leading indentation back afterwards.
+	nixFormatter = pkgs.writeShellScript "nixfmt-tabs" ''
+		set -o pipefail
+		${pkgs.coreutils}/bin/expand -i -t 4 \
+			| ${pkgs.nixfmt}/bin/nixfmt --indent=4 - \
+			| ${pkgs.coreutils}/bin/unexpand --first-only -t 4
+	'';
+
 	webServers = [
 		{ name = "typescript-language-server"; except-features = [ "format" ]; }
 		"oxlint"
@@ -261,7 +270,11 @@ in
 					formatter = { command = "google-java-format"; args = [ "-" ]; };
 					auto-format = false;
 				}
-				{ name = "nix"; }
+				{
+					name = "nix";
+					formatter.command = "${nixFormatter}";
+					auto-format = false;
+				}
 				{ name = "bash"; }
 				{ name = "toml"; }
 				{ name = "markdown"; }

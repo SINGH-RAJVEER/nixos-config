@@ -1,5 +1,9 @@
 { ... }:
 {
+	flake.modules.nixos.desktop = { ... }: {
+		programs.neovim.defaultEditor = true;
+	};
+
 	flake.modules.homeManager.desktop = { pkgs, ... }: {
 		programs.neovim = {
 			enable = true;

@@ -77,8 +77,11 @@ in
 			basedpyright
 			typescript-language-server
 			tailwindcss-language-server
-			terraform
-			terraform-ls
+			vscode-langservers-extracted
+			jdt-language-server
+			nixd
+			tombi
+			markdown-oxide
 			oxlint
 			gopls
 			rust-analyzer
@@ -258,8 +261,6 @@ in
 					formatter = { command = "google-java-format"; args = [ "-" ]; };
 					auto-format = false;
 				}
-				{ name = "hcl"; }
-				{ name = "tfvars"; }
 				{ name = "nix"; }
 				{ name = "bash"; }
 				{ name = "toml"; }

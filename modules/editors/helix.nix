@@ -4,30 +4,22 @@
 		{ lib, pkgs, ... }:
 
 		let
-			# Broot draws on the terminal and returns the selected path to Helix.
 			treeConfig = (pkgs.formats.toml { }).generate "helix-broot.toml" {
 				modal = true;
 				default_flags = "-hi";
 				verbs = [
-					{
-						invocation = "open-in-helix";
-						key = "enter";
-						apply_to = "file";
-						internal = ":print_path";
-					}
+					{ invocation = "open-in-helix"; key = "enter"; apply_to = "file"; internal = ":print_path"; }
 				];
 			};
 			fileTree = pkgs.writeShellApplication {
 				name = "helix-file-tree";
 				runtimeInputs = [ pkgs.broot ];
 				text = lib.concatStrings [
-					"\t\t\tselection=$(broot --conf ${treeConfig} \"$PWD\" < /dev/tty 2> /dev/tty) || selection=\n"
-					"\t\t\t# Broot restores the main screen on exit; return to Helix's alternate screen.\n"
-					"\t\t\tprintf '\\033[?1049h\\033[?2004h' > /dev/tty\n"
-					"\t\t\tif [[ -n \"$selection\" ]]; then\n"
-					"\t\t\t\tprintf '%s:1:1' \"$selection\"\n"
-					"\t\t\tfi\n"
-					"\t\t"
+					"selection=$(broot --conf ${treeConfig} \"$PWD\" < /dev/tty 2> /dev/tty) || selection=\n"
+					"printf '\\033[?1049h\\033[?2004h' > /dev/tty\n"
+					"if [[ -n \"$selection\" ]]; then\n"
+					"\tprintf '%s:1:1' \"$selection\"\n"
+					"fi\n"
 				];
 			};
 			treeKeys = [
@@ -35,7 +27,6 @@
 				":redraw"
 				":set mouse false"
 				":set mouse true"
-				# Cancelling prints no path. Clear :open's empty-path status message.
 				":echo ''"
 			];
 			leaderKeys = {
@@ -64,22 +55,27 @@
 				};
 			};
 
-			biomeFormatter = extraArgs: {
-				command = "biome";
+			bunFormatter = extraArgs: {
+				command = "bun";
 				args = [
-					"format"
-					"--stdin-file-path=%{buffer_name}"
-					"--javascript-formatter-indent-style=tab"
-				]
-				++ extraArgs;
+					"fmt"
+					"--stdin-filepath=%{buffer_name}"
+					"--use-tabs"
+				] ++ extraArgs;
 			};
 
+			# nixfmt only indents with spaces, so expand tabs first and convert leading
+			# indentation back afterwards.
+			nixFormatter = pkgs.writeShellScript "nixfmt-tabs" (lib.concatStrings [
+				"set -o pipefail\n"
+				"${pkgs.coreutils}/bin/expand -i -t 4 "
+				"| ${pkgs.nixfmt}/bin/nixfmt --indent=4 - "
+				"| ${pkgs.coreutils}/bin/unexpand --first-only -t 4\n"
+			]);
+
 			webServers = [
-				{
-					name = "typescript-language-server";
-					except-features = [ "format" ];
-				}
-				"biome"
+				{ name = "typescript-language-server"; except-features = [ "format" ]; }
+				"oxlint"
 				"tailwindcss-ls"
 			];
 		in
@@ -93,13 +89,17 @@
 					basedpyright
 					typescript-language-server
 					tailwindcss-language-server
-					terraform
-					terraform-ls
-					biome
+					vscode-langservers-extracted
+					jdt-language-server
+					nixd
+					tombi
+					markdown-oxide
+					oxlint
 					gopls
 					rust-analyzer
 
 					# Formatters
+					bun
 					stylua
 					black
 					google-java-format
@@ -129,13 +129,7 @@
 						auto-format = false;
 						default-yank-register = "+";
 						end-of-line-diagnostics = "hint";
-						gutters = [
-							"diagnostics"
-							"spacer"
-							"line-numbers"
-							"spacer"
-							"diff"
-						];
+						gutters = [ "diagnostics" "spacer" "line-numbers" "spacer" "diff" ];
 
 						cursor-shape = {
 							insert = "bar";
@@ -146,17 +140,13 @@
 							hidden = false;
 							git-ignore = false;
 						};
+
 						search = {
 							smart-case = true;
 							wrap-around = true;
 						};
+
 						inline-diagnostics.cursor-line = "hint";
-						# Match Neovim's hidden statusline contents. Helix still reserves the row.
-						statusline = {
-							left = [ ];
-							center = [ ];
-							right = [ ];
-						};
 
 						indent-guides.render = true;
 
@@ -196,6 +186,7 @@
 							};
 						};
 					};
+
 					keys.select.space = leaderKeys;
 				};
 
@@ -208,123 +199,90 @@
 						};
 
 						lua-language-server.config.Lua.completion.callSnippet = "Replace";
+
+						oxlint = { command = "oxlint"; args = [ "--lsp" ]; };
 					};
 
-					# Neovim's tabstop/shiftwidth/expandtab defaults, with manual formatting.
-					language =
-						map
-							(
-								language:
-								{
-									indent = {
-										tab-width = 4;
-										unit = "    ";
-									};
-								}
-								// language
-							)
-							[
-								{
-									name = "python";
-									language-servers = [
-										"basedpyright"
-										{
-											name = "ruff";
-											except-features = [
-												"format"
-												"hover"
-											];
-										}
-									];
-									formatter = {
-										command = "black";
-										args = [
-											"-"
-											"--quiet"
-										];
-									};
-									auto-format = false;
-								}
-								{
-									name = "javascript";
-									language-servers = webServers;
-									formatter = biomeFormatter [ ];
-									auto-format = false;
-								}
-								{
-									name = "jsx";
-									language-servers = webServers;
-									formatter = biomeFormatter [ ];
-									auto-format = false;
-								}
-								{
-									name = "typescript";
-									language-servers = webServers;
-									formatter = biomeFormatter [ "--trailing-commas=none" ];
-									auto-format = false;
-								}
-								{
-									name = "tsx";
-									language-servers = webServers;
-									formatter = biomeFormatter [ "--trailing-commas=none" ];
-									auto-format = false;
-								}
-								{
-									name = "json";
-									formatter = biomeFormatter [ ];
-									auto-format = false;
-								}
-								{
-									name = "jsonc";
-									formatter = biomeFormatter [ ];
-									auto-format = false;
-								}
-								{
-									name = "css";
-									formatter = biomeFormatter [ ];
-									auto-format = false;
-								}
-								{
-									name = "graphql";
-									formatter = biomeFormatter [ ];
-									auto-format = false;
-								}
-								{
-									name = "go";
-									formatter.command = "goimports";
-									auto-format = false;
-								}
-								{
-									name = "lua";
-									formatter = {
-										command = "stylua";
-										args = [ "-" ];
-									};
-									auto-format = false;
-								}
-								{
-									name = "rust";
-									auto-format = false;
-								}
-								{
-									name = "java";
-									formatter = {
-										command = "google-java-format";
-										args = [ "-" ];
-									};
-									auto-format = false;
-								}
-								{ name = "hcl"; }
-								{ name = "tfvars"; }
-								{ name = "nix"; }
-								{ name = "bash"; }
-								{ name = "toml"; }
-								{ name = "markdown"; }
-								{
-									name = "json5";
-									formatter = biomeFormatter [ ];
-								}
+					language = map (language: {
+						indent = { tab-width = 4; unit = "    "; };
+					} // language) [
+						{
+							name = "python";
+							language-servers = [
+								"basedpyright"
+								{ name = "ruff"; except-features = [ "format" "hover" ]; }
 							];
+							formatter = { command = "black"; args = [ "-" "--quiet" ]; };
+							auto-format = false;
+						}
+						{
+							name = "javascript";
+							language-servers = webServers;
+							formatter = bunFormatter [ ];
+							auto-format = false;
+						}
+						{
+							name = "jsx";
+							language-servers = webServers;
+							formatter = bunFormatter [ ];
+							auto-format = false;
+						}
+						{
+							name = "typescript";
+							language-servers = webServers;
+							formatter = bunFormatter [ "--trailing-comma=none" ];
+							auto-format = false;
+						}
+						{
+							name = "tsx";
+							language-servers = webServers;
+							formatter = bunFormatter [ "--trailing-comma=none" ];
+							auto-format = false;
+						}
+						{
+							name = "json";
+							formatter = bunFormatter [ ];
+							auto-format = false;
+						}
+						{
+							name = "jsonc";
+							formatter = bunFormatter [ ];
+							auto-format = false;
+						}
+						{
+							name = "css";
+							formatter = bunFormatter [ ];
+							auto-format = false;
+						}
+						{
+							name = "go";
+							formatter.command = "goimports";
+							auto-format = false;
+						}
+						{
+							name = "lua";
+							formatter = { command = "stylua"; args = [ "-" ]; };
+							auto-format = false;
+						}
+						{
+							name = "rust";
+							auto-format = false;
+						}
+						{
+							name = "java";
+							formatter = { command = "google-java-format"; args = [ "-" ]; };
+							auto-format = false;
+						}
+						{
+							name = "nix";
+							formatter.command = "${nixFormatter}";
+							auto-format = false;
+						}
+						{ name = "bash"; }
+						{ name = "toml"; }
+						{ name = "markdown"; }
+						{ name = "json5"; formatter = bunFormatter [ ]; }
+					];
 				};
 			};
 		};

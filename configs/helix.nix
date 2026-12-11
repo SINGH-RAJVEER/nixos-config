@@ -63,7 +63,7 @@ let
 
 	webServers = [
 		{ name = "typescript-language-server"; except-features = [ "format" ]; }
-		"biome"
+		"oxlint"
 		"tailwindcss-ls"
 	];
 in
@@ -79,7 +79,7 @@ in
 			tailwindcss-language-server
 			terraform
 			terraform-ls
-			biome
+			oxlint
 			gopls
 			rust-analyzer
 
@@ -184,6 +184,8 @@ in
 				};
 
 				lua-language-server.config.Lua.completion.callSnippet = "Replace";
+
+				oxlint = { command = "oxlint"; args = [ "--lsp" ]; };
 			};
 
 			language = map (language: {

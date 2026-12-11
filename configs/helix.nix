@@ -52,12 +52,12 @@ let
 		};
 	};
 
-	biomeFormatter = extraArgs: {
-		command = "biome";
+	bunFormatter = extraArgs: {
+		command = "bun";
 		args = [
-			"format"
-			"--stdin-file-path=%{buffer_name}"
-			"--javascript-formatter-indent-style=tab"
+			"fmt"
+			"--stdin-filepath=%{buffer_name}"
+			"--use-tabs"
 		] ++ extraArgs;
 	};
 
@@ -84,6 +84,7 @@ in
 			rust-analyzer
 
 			# Formatters
+			bun
 			stylua
 			black
 			google-java-format
@@ -200,40 +201,40 @@ in
 				{
 					name = "javascript";
 					language-servers = webServers;
-					formatter = biomeFormatter [ ];
+					formatter = bunFormatter [ ];
 					auto-format = false;
 				}
 				{
 					name = "jsx";
 					language-servers = webServers;
-					formatter = biomeFormatter [ ];
+					formatter = bunFormatter [ ];
 					auto-format = false;
 				}
 				{
 					name = "typescript";
 					language-servers = webServers;
-					formatter = biomeFormatter [ "--trailing-commas=none" ];
+					formatter = bunFormatter [ "--trailing-comma=none" ];
 					auto-format = false;
 				}
 				{
 					name = "tsx";
 					language-servers = webServers;
-					formatter = biomeFormatter [ "--trailing-commas=none" ];
+					formatter = bunFormatter [ "--trailing-comma=none" ];
 					auto-format = false;
 				}
 				{
 					name = "json";
-					formatter = biomeFormatter [ ];
+					formatter = bunFormatter [ ];
 					auto-format = false;
 				}
 				{
 					name = "jsonc";
-					formatter = biomeFormatter [ ];
+					formatter = bunFormatter [ ];
 					auto-format = false;
 				}
 				{
 					name = "css";
-					formatter = biomeFormatter [ ];
+					formatter = bunFormatter [ ];
 					auto-format = false;
 				}
 				{
@@ -261,7 +262,7 @@ in
 				{ name = "bash"; }
 				{ name = "toml"; }
 				{ name = "markdown"; }
-				{ name = "json5"; formatter = biomeFormatter [ ]; }
+				{ name = "json5"; formatter = bunFormatter [ ]; }
 			];
 		};
 	};

@@ -2,7 +2,6 @@
 
 {
     imports = [
-        ./nixbox-home-packages.nix
         ./configs/starship.nix
         ./configs/nvim/nvim.nix
         ./configs/helix.nix
@@ -12,22 +11,61 @@
         ./configs/zellij/zellij.nix
     ];
 
+
     home = {
         username = "rajveer";
         homeDirectory = "/home/rajveer";
         enableNixpkgsReleaseCheck = false;
-    };
 
-    home.packages = with pkgs; [
-        inputs.zen-browser.packages."${pkgs.stdenv.hostPlatform.system}".default
-        inputs.sidra.packages."${pkgs.stdenv.hostPlatform.system}".default
-    ];
-
-    dconf.settings = {
-        "org/gnome/desktop/interface" = {
-            color-scheme = "prefer-dark";
+        packages = with pkgs; [
+            inputs.zen-browser.packages."${pkgs.stdenv.hostPlatform.system}".default
+            inputs.sidra.packages."${pkgs.stdenv.hostPlatform.system}".default
+            bat
+            brightnessctl
+            devenv
+            exfatprogs
+            fd
+            fzf
+            gh
+            git
+            git-lfs
+            hunk
+            jujutsu
+            lmstudio
+            mission-center
+            mpv
+            noctalia
+            obsidian
+            onlyoffice-desktopeditors
+            opencode
+            pavucontrol
+            pcmanfm
+            podman-desktop
+            qbittorrent
+            ripgrep
+            thunderbird
+            tor-browser
+            xwayland-satellite
+            zed-editor-fhs
+            zellij
+            inputs.nixbox.packages.${pkgs.stdenv.hostPlatform.system}.nixbox-nightly # github:SINGH-RAJVEER/nixbox
+            inputs.nixbox.packages.${pkgs.stdenv.hostPlatform.system}.nixbox-tui-nightly # github:SINGH-RAJVEER/nixbox
+            inputs.noxi.packages.${pkgs.stdenv.hostPlatform.system}.noxi # github:SINGH-RAJVEER/noxi
+            inputs.nix-t3code.packages.${pkgs.stdenv.hostPlatform.system}.t3code # github:limwa/nix-t3code
+            inputs.helium-browser.packages.${pkgs.stdenv.hostPlatform.system}.default # github:oxcl/nix-flake-helium-browser
+            inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system}.claude-code # github:numtide/llm-agents.nix
+            inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system}.codex # github:numtide/llm-agents.nix
+            inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system}.antigravity-cli # github:numtide/llm-agents.nix
+            easyeffects
+        ];
+        sessionVariables = {
+            RUST_SRC_PATH = "${pkgs.rustPlatform.rustLibSrc}";
+            GTK_THEME = "Adwaita:dark";
         };
+        stateVersion = "26.05";
     };
+
+    dconf.settings."org/gnome/desktop/interface".color-scheme = "prefer-dark";
 
     gtk = {
         enable = true;
@@ -48,14 +86,6 @@
             name = "adwaita-dark";
             package = pkgs.adwaita-qt;
         };
-    };
-
-    home = {
-        sessionVariables = {
-            RUST_SRC_PATH = "${pkgs.rustPlatform.rustLibSrc}";
-            GTK_THEME = "Adwaita:dark";
-        };
-        stateVersion = "26.05";
     };
 
     xdg = {
@@ -105,9 +135,7 @@
 
         git = {
             enable = true;
-            settings = {
-                credential."https://github.com".helper = "!gh auth git-credential";
-            };
+            settings.credential."https://github.com".helper = "!gh auth git-credential";
         };
     };
 }

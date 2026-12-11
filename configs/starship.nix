@@ -24,48 +24,50 @@
         truncate_to_repo = false;
       };
 
-      custom.jj = {
-        description = "Git and Jujutsu repository information";
-        when = "jj-starship detect";
-        shell = [ "${pkgs.jj-starship}/bin/jj-starship" ];
-        format = "$output";
-      };
+      custom = {
+        jj = {
+          description = "Git and Jujutsu repository information";
+          when = "jj-starship detect";
+          shell = [ "${pkgs.jj-starship}/bin/jj-starship" ];
+          format = "$output";
+        };
 
-      custom.jj_files = {
-        description = "Jujutsu working-copy file status";
+        jj_files = {
+          description = "Jujutsu working-copy file status";
 
-        when = ''
-          jj root >/dev/null 2>&1
-        '';
+          when = ''
+            jj root >/dev/null 2>&1
+          '';
 
-        command = ''
-          jj status --no-pager --color never |
-            awk '
-              /^Working copy changes:/ { active = 1; next }
-              /^Working copy/ { active = 0 }
+          command = ''
+            jj status --no-pager --color never |
+              awk '
+                /^Working copy changes:/ { active = 1; next }
+                /^Working copy/ { active = 0 }
 
-              active && /^M / { modified++ }
-              active && /^A / { added++ }
-              active && /^D / { deleted++ }
-              active && /^R / { renamed++ }
-              active && /^C / { conflicted++ }
+                active && /^M / { modified++ }
+                active && /^A / { added++ }
+                active && /^D / { deleted++ }
+                active && /^R / { renamed++ }
+                active && /^C / { conflicted++ }
 
-              END {
-                if (modified) printf " M:%d", modified
-                if (added) printf " A:%d", added
-                if (deleted) printf " D:%d", deleted
-                if (renamed) printf " R:%d", renamed
-                if (conflicted) printf " C:%d", conflicted
-              }
-            '
-        '';
+                END {
+                  if (modified) printf " M:%d", modified
+                  if (added) printf " A:%d", added
+                  if (deleted) printf " D:%d", deleted
+                  if (renamed) printf " R:%d", renamed
+                  if (conflicted) printf " C:%d", conflicted
+                }
+              '
+          '';
 
-        format = "[$output](bold red)";
-        shell = [
-          "${pkgs.bash}/bin/bash"
-          "--noprofile"
-          "--norc"
-        ];
+          format = "[$output](bold red)";
+          shell = [
+            "${pkgs.bash}/bin/bash"
+            "--noprofile"
+            "--norc"
+          ];
+        };
       };
 
       character = {

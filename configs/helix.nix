@@ -166,25 +166,27 @@ in
 				};
 			};
 
-			keys.normal = {
-				space = leaderKeys;
-				F2 = "rename_symbol";
-				g = {
-					O = "symbol_picker";
-					W = "workspace_symbol_picker";
-					r = {
-						n = "rename_symbol";
-						a = "code_action";
-						r = "goto_reference";
-						i = "goto_implementation";
-						d = "goto_definition";
-						D = "goto_declaration";
-						t = "goto_type_definition";
+			keys = {
+				normal = {
+					space = leaderKeys;
+					F2 = "rename_symbol";
+					g = {
+						O = "symbol_picker";
+						W = "workspace_symbol_picker";
+						r = {
+							n = "rename_symbol";
+							a = "code_action";
+							r = "goto_reference";
+							i = "goto_implementation";
+							d = "goto_definition";
+							D = "goto_declaration";
+							t = "goto_type_definition";
+						};
 					};
 				};
-			};
 
-			keys.select.space = leaderKeys;
+				select.space = leaderKeys;
+			};
 		};
 
 		languages = {
@@ -197,7 +199,10 @@ in
 
 				lua-language-server.config.Lua.completion.callSnippet = "Replace";
 
-				oxlint = { command = "oxlint"; args = [ "--lsp" ]; };
+				oxlint = {
+					command = "oxlint";
+					args = [ "--lsp" ];
+				};
 			};
 
 			language = map (language: {

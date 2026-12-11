@@ -39,13 +39,13 @@
 			inputs.nixpkgs.follows = "nixpkgs";
 		};
 
-		delta-nix = {
-			url = "github:zed-industries/delta-nix";
+		noxi = {
+			url = "github:SINGH-RAJVEER/noxi";
 			inputs.nixpkgs.follows = "nixpkgs";
 		};
 
-		noxi = {
-			url = "github:SINGH-RAJVEER/noxi";
+		llm-agents = {
+			url = "github:numtide/llm-agents.nix";
 			inputs.nixpkgs.follows = "nixpkgs";
 		};
 	};

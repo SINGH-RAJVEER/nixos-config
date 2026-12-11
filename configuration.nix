@@ -2,22 +2,48 @@
 
 {
     imports = [
-        ./nixbox-system-settings.nix
-        ./nixbox-system-packages.nix
         ./hardware-configuration.nix
     ];
+    nix = {
+        settings = {
+            experimental-features = [ "nix-command" "flakes" ];
+            auto-optimise-store = true;
+            trusted-users = [ "root" "@wheel" ];
+            max-jobs = 3;
+            cores = 6;
+        };
 
-    nix.settings = {
-        experimental-features = [ "nix-command" "flakes" ];
-        auto-optimise-store = true;
-        trusted-users = [ "root" "@wheel" ];
-        max-jobs = 3;
-        cores = 6;
+        gc = {
+            automatic = true;
+            dates = "weekly";
+            options = "--delete-older-than 7d";
+        };
+        optimise.automatic = true;
     };
+    systemd.services = {
 
-    systemd.services.nix-daemon.serviceConfig = {
-        MemoryHigh = "9G";
-        MemoryMax = "11G";
+        nix-daemon.serviceConfig = {
+            MemoryHigh = "9G";
+            MemoryMax = "11G";
+        };
+
+        power-source-profile = {
+            description = "Select the power profile for the current power source";
+            wantedBy = [ "graphical.target" ];
+            requires = [ "power-profiles-daemon.service" ];
+            after = [ "power-profiles-daemon.service" ];
+            serviceConfig.Type = "oneshot";
+            script = ''
+			ac_status=0
+			${config.systemd.package}/bin/systemd-ac-power || ac_status=$?
+			case "$ac_status" in
+				0) profile=performance ;;
+				1) profile=power-saver ;;
+				*) exit "$ac_status" ;;
+			esac
+			exec ${config.services.power-profiles-daemon.package}/bin/powerprofilesctl set "$profile"
+		'';
+        };
     };
 
     boot = {
@@ -33,9 +59,7 @@
 
         consoleLogLevel = 0;
 
-        initrd = {
-            kernelModules = [ "amdgpu" ];
-        };
+        initrd.kernelModules = [ "amdgpu" ];
 
         loader = {
             timeout = 0;
@@ -58,6 +82,8 @@
         ];
 
         kernelPackages = pkgs.linuxPackages_latest;
+        enableContainers = true;
+        tmp.cleanOnBoot = true;
     };
 
     zramSwap = {
@@ -66,30 +92,12 @@
         memoryPercent = 50;
     };
 
-	powerManagement = {
-		enable = true;
-		resumeCommands = ''
+    powerManagement = {
+        enable = true;
+        resumeCommands = ''
 			${config.systemd.package}/bin/systemctl --no-block restart power-source-profile.service
 		'';
-	};
-
-	systemd.services.power-source-profile = {
-		description = "Select the power profile for the current power source";
-		wantedBy = [ "graphical.target" ];
-		requires = [ "power-profiles-daemon.service" ];
-		after = [ "power-profiles-daemon.service" ];
-		serviceConfig.Type = "oneshot";
-		script = ''
-			ac_status=0
-			${config.systemd.package}/bin/systemd-ac-power || ac_status=$?
-			case "$ac_status" in
-				0) profile=performance ;;
-				1) profile=power-saver ;;
-				*) exit "$ac_status" ;;
-			esac
-			exec ${config.services.power-profiles-daemon.package}/bin/powerprofilesctl set "$profile"
-		'';
-	};
+    };
 
     hardware = {
         enableAllFirmware = true;
@@ -114,20 +122,19 @@
                 amdgpuBusId = "PCI:66:0:0";
                 nvidiaBusId = "PCI:65:0:0";
             };
-
-            powerManagement.enable = true;
-			powerManagement.finegrained = true;
+            powerManagement = {
+                enable = true;
+                finegrained = true;
+            };
         };
 
         bluetooth = {
             enable = true;
             powerOnBoot = false;
-            settings = {
-                General = {
-                    Experimental = true;
-                    FastConnectable = true;
-                    ControllerMode = "dual";
-                };
+            settings.General = {
+                Experimental = true;
+                FastConnectable = true;
+                ControllerMode = "dual";
             };
         };
     };
@@ -136,10 +143,12 @@
         howdy = {
             enable = true;
             settings = {
-                video.device_path = "/dev/video2";
+                video = {
+                    device_path = "/dev/video2";
+                    capture_successful = false;
+                    dark_threshold = 95;
+                };
                 core.no_confirmation = true;
-                video.capture_successful = false;
-                video.dark_threshold = 95;
             };
         };
 
@@ -167,8 +176,10 @@
 
         pipewire = {
             enable = true;
-            alsa.enable = true;
-            alsa.support32Bit = true;
+            alsa = {
+                enable = true;
+                support32Bit = true;
+            };
             pulse.enable = true;
         };
 
@@ -192,7 +203,7 @@
             allowRiskyCriticalPowerAction = true;
         };
 
-		udev.extraRules = ''
+        udev.extraRules = ''
 			ACTION=="change", SUBSYSTEM=="power_supply", ENV{POWER_SUPPLY_ONLINE}=="[01]", ENV{POWER_SUPPLY_SCOPE}!="Device", RUN+="${config.systemd.package}/bin/systemctl --no-block restart power-source-profile.service"
 		'';
 
@@ -203,19 +214,15 @@
 
         keyd = {
             enable = true;
-            keyboards = {
-                "default" = {
-                    ids = [ "*" ];
-                    settings = {
-                        main = {
-                            capslock = "esc";
-                            esc = "capslock";
-                            leftcontrol = "leftalt";
-                            leftalt = "leftcontrol";
-                            rightcontrol = "rightalt";
-                            rightalt = "rightcontrol";
-                        };
-                    };
+            keyboards."default" = {
+                ids = [ "*" ];
+                settings.main = {
+                    capslock = "esc";
+                    esc = "capslock";
+                    leftcontrol = "leftalt";
+                    leftalt = "leftcontrol";
+                    rightcontrol = "rightalt";
+                    rightalt = "rightcontrol";
                 };
             };
         };
@@ -223,6 +230,11 @@
         gnome.gnome-keyring.enable = true;
 
         usbmuxd.enable = true;
+        automatic-timezoned.enable = true;
+        fwupd.enable = true;
+        power-profiles-daemon.enable = false;
+        smartd.enable = true;
+        tlp.enable = true;
     };
 
     programs = {
@@ -236,9 +248,12 @@
         };
 
         nix-ld.enable = true;
+        neovim.defaultEditor = true;
     };
-
-    virtualisation.podman.enable = true;
+    virtualisation.podman = {
+        enable = true;
+        dockerCompat = true;
+    };
 
     networking = {
         hostName = "nixos";
@@ -291,24 +306,22 @@
         };
     };
 
-    environment = {
-        sessionVariables = {
-            XDG_CURRENT_DESKTOP = "niri";
-            XDG_SESSION_TYPE = "wayland";
-            WLR_NO_HARDWARE_CURSORS = "1";
-            NIXOS_OZONE_WL = "1";
-        };
+    environment.sessionVariables = {
+        XDG_CURRENT_DESKTOP = "niri";
+        XDG_SESSION_TYPE = "wayland";
+        WLR_NO_HARDWARE_CURSORS = "1";
+        NIXOS_OZONE_WL = "1";
     };
 
     fonts.packages = with pkgs; [
         nerd-fonts._3270
     ];
-
-    nix.gc = {
-        automatic = true;
-        dates = "weekly";
-        options = "--delete-older-than 7d";
+    system = {
+        stateVersion = "26.05";
+        autoUpgrade.enable = true;
     };
-
-    system.stateVersion = "26.05";
+    documentation = {
+        man.enable = false;
+        nixos.enable = false;
+    };
 }

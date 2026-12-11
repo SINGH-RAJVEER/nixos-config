@@ -4,8 +4,6 @@
 		services.displayManager = {
 			gdm.enable = true;
 			defaultSession = "niri";
-			autoLogin.user = "rajveer";
-			autoLogin.enable = false;
 		};
 		services.xserver = {
 			enable = true;

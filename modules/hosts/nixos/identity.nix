@@ -1,7 +1,7 @@
 { ... }:
 {
 	flake.modules.nixos.nixos = { ... }: {
-		time.timeZone = "Asia/Kolkata";
+		services.automatic-timezoned.enable = true;
 		system.stateVersion = "26.05";
 	};
 }

@@ -15,13 +15,11 @@
 			consoleLogLevel = 0;
 
 			initrd = {
-				verbose = false;
 				kernelModules = [ "amdgpu" ];
 			};
 
 			loader = {
 				timeout = 0;
-				systemd-boot.enable = true;
 				efi = {
 					canTouchEfiVariables = true;
 					efiSysMountPoint = "/boot";

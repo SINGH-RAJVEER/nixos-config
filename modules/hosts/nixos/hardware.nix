@@ -26,6 +26,7 @@
 				};
 
 				powerManagement.enable = true;
+				powerManagement.finegrained = true;
 			};
 
 			bluetooth = {

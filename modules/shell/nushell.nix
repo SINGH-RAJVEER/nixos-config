@@ -7,6 +7,8 @@
 			programs.nushell = {
 				enable = true;
 
+				loadSessionVariables = true;
+
 				extraEnv = lib.concatStrings [
 					"$env.PROMPT_INDICATOR_VI_NORMAL = \" \"\n"
 					"$env.PROMPT_INDICATOR_VI_INSERT = \"\"\n"
@@ -90,14 +92,14 @@
 					"def update [] {\n"
 					"    nix flake update --flake /home/rajveer/.config/nixos\n"
 					"    if $env.LAST_EXIT_CODE == 0 {\n"
-					"        sudo nixos-rebuild switch --flake /home/rajveer/.config/nixos#nixos\n"
+					"        sudo nixos-rebuild switch --flake /home/rajveer/.config/nixos#nixos -L --show-trace\n"
 					"    }\n"
 					"}\n"
 				];
 
 				shellAliases = {
 					# NixOS
-					build = "sudo nixos-rebuild switch --flake /home/rajveer/.config/nixos#nixos";
+					build = "sudo nixos-rebuild switch --flake /home/rajveer/.config/nixos#nixos -L --show-trace";
 
 					# Navigation
 					".." = "cd ..";
@@ -137,9 +139,6 @@
 					jm = "jj bookmark move";
 					jp = "jj git push --bookmark";
 					jsq = "jj squash";
-
-					# Podman
-					docker = "podman";
 
 					# opencode
 					oc = "opencode";

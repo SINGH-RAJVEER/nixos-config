@@ -11,6 +11,12 @@
 				"root"
 				"@wheel"
 			];
+			max-jobs = 3;
+			cores = 6;
+		};
+		systemd.services.nix-daemon.serviceConfig = {
+			MemoryHigh = "9G";
+			MemoryMax = "11G";
 		};
 		nixpkgs.config.allowUnfree = true;
 		nix.gc = {
@@ -18,5 +24,7 @@
 			dates = "weekly";
 			options = "--delete-older-than 7d";
 		};
+		nix.optimise.automatic = true;
+		system.autoUpgrade.enable = true;
 	};
 }

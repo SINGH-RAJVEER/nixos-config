@@ -156,13 +156,14 @@ binds {
 
 output "eDP-1" {
     mode "2560x1600@240.000"
-    scale 1.25
+    scale 1
     position x=0 y=0
+    variable-refresh-rate
 }
 
 output "eDP-2" {
     mode "2560x1600@240.000"
-    scale 1.25
+    scale 1
     position x=0 y=0
     variable-refresh-rate
 }
@@ -207,4 +208,10 @@ screenshot-path "~/Pictures/Screenshots/%Y-%m-%d %H-%M-%S.png"
 window-rule {
     geometry-corner-radius 0
     clip-to-geometry true
+}
+
+// Render the desktop on AMD and leave NVIDIA available to offloaded apps.
+debug {
+	render-drm-device "/dev/dri/by-path/pci-0000:66:00.0-render"
+	ignore-drm-device "/dev/dri/by-path/pci-0000:65:00.0-render"
 }

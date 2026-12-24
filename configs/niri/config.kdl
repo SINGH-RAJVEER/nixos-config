@@ -13,7 +13,7 @@ input {
         tap
         click-method "clickfinger"
         natural-scroll
-        accel-speed 0.24
+        accel-speed 0.17
         accel-profile "adaptive"
         scroll-method "two-finger"
         drag true

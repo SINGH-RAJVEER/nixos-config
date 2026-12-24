@@ -1,0 +1,4 @@
+interface:
+  display_name: "Publish Nixbox Release"
+  short_description: "Publish a new nixbox crate release"
+  default_prompt: "Use $publish-nixbox-release to publish a new nixbox version."

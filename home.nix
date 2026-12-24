@@ -11,6 +11,7 @@
         ./configs/zellij/zellij.nix
         ./configs/rex.nix
         ./configs/hex.nix
+        ./configs/agents/agents.nix
     ];
 
 

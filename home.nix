@@ -31,7 +31,6 @@
             git-lfs
             hunk
             jujutsu
-            lmstudio
             mission-center
             mpv
             noctalia

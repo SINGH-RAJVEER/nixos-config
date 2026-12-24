@@ -57,6 +57,7 @@
             inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system}.antigravity-cli # github:numtide/llm-agents.nix
             easyeffects
             papers
+            inputs.nixbox.packages.${pkgs.stdenv.hostPlatform.system}.nixbox-cli-nightly # github:SINGH-RAJVEER/nixbox
         ];
         sessionVariables = {
             RUST_SRC_PATH = "${pkgs.rustPlatform.rustLibSrc}";

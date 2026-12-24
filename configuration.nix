@@ -265,6 +265,7 @@
         isNormalUser = true;
         description = "Rajveer Singh";
         shell = pkgs.nushell;
+        linger = true;
         autoSubUidGidRange = true;
         extraGroups = [
             "wheel" 

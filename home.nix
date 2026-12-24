@@ -9,6 +9,7 @@
         ./configs/ghostty.nix
         ./configs/nushell.nix
         ./configs/zellij/zellij.nix
+        ./configs/rex.nix
     ];
 
 

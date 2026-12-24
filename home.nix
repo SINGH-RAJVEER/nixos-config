@@ -56,6 +56,7 @@
             inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system}.codex # github:numtide/llm-agents.nix
             inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system}.antigravity-cli # github:numtide/llm-agents.nix
             easyeffects
+            papers
         ];
         sessionVariables = {
             RUST_SRC_PATH = "${pkgs.rustPlatform.rustLibSrc}";
@@ -99,7 +100,7 @@
                 "text/xml" = browser;
                 "x-scheme-handler/http" = browser;
                 "x-scheme-handler/https" = browser;
-				"application/pdf" = "onlyoffice-desktopeditors.desktop";
+				"application/pdf" = "org.gnome.Papers.desktop";
 				"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" = "onlyoffice-desktopeditors.desktop";
 				"application/vnd.openxmlformats-officedocument.wordprocessingml.document" = "onlyoffice-desktopeditors.desktop";
 				"application/vnd.openxmlformats-officedocument.presentationml.presentation" = "onlyoffice-desktopeditors.desktop";

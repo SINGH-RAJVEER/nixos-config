@@ -44,6 +44,11 @@
 			inputs.nixpkgs.follows = "nixpkgs";
 		};
 
+		rex = {
+			url = "https://pkgs.superlogical.com/rex/nix/stable.tar.gz";
+			inputs.nixpkgs.follows = "nixpkgs";
+		};
+
 		llm-agents = {
 			url = "github:numtide/llm-agents.nix";
 			inputs.nixpkgs.follows = "nixpkgs";
@@ -51,6 +56,11 @@
 
 		sonora = {
 			url = "github:sonorahq/sonora";
+			inputs.nixpkgs.follows = "nixpkgs";
+		};
+
+		hex = {
+			url = "github:anomalyco/hex";
 			inputs.nixpkgs.follows = "nixpkgs";
 		};
 	};

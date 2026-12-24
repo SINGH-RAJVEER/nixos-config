@@ -50,6 +50,8 @@ binds {
     Mod+Space { spawn-sh "noctalia msg panel-toggle launcher"; }
     Super+Return { spawn "noctalia" "msg" "session" "lock"; }
     Mod+E { spawn "pcmanfm"; }
+    Mod+D repeat=false { spawn "hex" "dictation" "toggle"; }
+    Mod+A repeat=false { spawn "hex" "annotate" "toggle"; }
 
     XF86AudioRaiseVolume allow-when-locked=true { spawn-sh "wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.1+"; }
     XF86AudioLowerVolume allow-when-locked=true { spawn-sh "wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.1-"; }

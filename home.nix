@@ -10,6 +10,7 @@
         ./configs/nushell.nix
         ./configs/zellij/zellij.nix
         ./configs/rex.nix
+        ./configs/hex.nix
     ];
 
 

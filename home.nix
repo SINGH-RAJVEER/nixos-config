@@ -19,7 +19,6 @@
 
         packages = with pkgs; [
             inputs.zen-browser.packages."${pkgs.stdenv.hostPlatform.system}".default
-            inputs.sidra.packages."${pkgs.stdenv.hostPlatform.system}".default
             bat
             brightnessctl
             devenv
@@ -58,6 +57,8 @@
             easyeffects
             papers
             inputs.nixbox.packages.${pkgs.stdenv.hostPlatform.system}.nixbox-cli-nightly # github:SINGH-RAJVEER/nixbox
+            inputs.sonora.packages.${pkgs.stdenv.hostPlatform.system}.sonora # github:sonorahq/sonora
+			inputs.ardia.packages.${pkgs.stdenv.hostPlatform.system}.default # github:ardia-browser/ardia
         ];
         sessionVariables = {
             RUST_SRC_PATH = "${pkgs.rustPlatform.rustLibSrc}";

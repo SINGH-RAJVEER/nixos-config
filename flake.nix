@@ -4,6 +4,11 @@
 	inputs = {
 		nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
 
+		ardia = {
+			url = "github:ardia-browser/ardia";
+			inputs.nixpkgs.follows = "nixpkgs";
+		};
+
 		home-manager = {
 			url = "github:nix-community/home-manager/master";
 			inputs.nixpkgs.follows = "nixpkgs";
@@ -24,11 +29,6 @@
 			inputs.nixpkgs.follows = "nixpkgs";
 		};
 
-		sidra = {
-			url = "github:wimpysworld/sidra";
-			inputs.nixpkgs.follows = "nixpkgs";
-		};
-
 		nixbox = {
 			url = "github:SINGH-RAJVEER/nixbox/dev";
 			inputs.nixpkgs.follows = "nixpkgs";
@@ -46,6 +46,11 @@
 
 		llm-agents = {
 			url = "github:numtide/llm-agents.nix";
+			inputs.nixpkgs.follows = "nixpkgs";
+		};
+
+		sonora = {
+			url = "github:sonorahq/sonora";
 			inputs.nixpkgs.follows = "nixpkgs";
 		};
 	};

@@ -1,4 +1,4 @@
-{ config, inputs, lib, pkgs, ... } :
+{ inputs, pkgs, ... } :
 
 {
     imports = [
@@ -14,26 +14,20 @@
         ./configs/agents/agents.nix
     ];
 
-
     home = {
-        username = "rajveer";
-        homeDirectory = "/home/rajveer";
-        enableNixpkgsReleaseCheck = false;
-
         packages = with pkgs; [
             inputs.zen-browser.packages."${pkgs.stdenv.hostPlatform.system}".default
             bat
             brightnessctl
-            devenv
+			devenv
             exfatprogs
             fd
             fzf
             gh
-            git
             git-lfs
             hunk
             jujutsu
-            mission-center
+			mission-center
             mpv
             noctalia
             obsidian
@@ -48,7 +42,6 @@
             tor-browser
             xwayland-satellite
             zed-editor-fhs
-            zellij
             inputs.nixbox.packages.${pkgs.stdenv.hostPlatform.system}.nixbox-nightly # github:SINGH-RAJVEER/nixbox
             inputs.nixbox.packages.${pkgs.stdenv.hostPlatform.system}.nixbox-tui-nightly # github:SINGH-RAJVEER/nixbox
             inputs.noxi.packages.${pkgs.stdenv.hostPlatform.system}.noxi # github:SINGH-RAJVEER/noxi
@@ -98,7 +91,7 @@
             enable = true;
             defaultApplications = let
                 browser = "zen-beta.desktop";
-            in lib.mkForce {
+            in {
                 "application/xhtml+xml" = browser;
                 "application/xml" = browser;
                 "text/html" = browser;
@@ -115,8 +108,6 @@
             name = "Factorio";
             exec = "/home/rajveer/Games/Factorio/launch-factorio.sh";
             icon = "/home/rajveer/Games/Factorio/data/core/graphics/factorio-icon.png";
-            terminal = false;
-            type = "Application";
             categories = [ "Game" ];
         };
     };
@@ -124,18 +115,15 @@
     programs = {
         zoxide = {
             enable = true;
-            enableNushellIntegration = true;
         };
 
         carapace = {
             enable = true;
-            enableNushellIntegration = true;
         };
 
         direnv = {
             enable = true;
             nix-direnv.enable = true;
-            enableNushellIntegration = true;
         };
 
         git = {

@@ -26,25 +26,8 @@
 
                 history: {
                     max_size: 10_000_000,
-                    sync_on_enter: true,
                     file_format: "sqlite",
                     isolation: true,
-                },
-
-                completions: {
-                    case_sensitive: false,
-                    quick: true,
-                    partial: true,
-                    algorithm: "prefix",
-                    external: {
-                        enable: true,
-                        max_results: 100,
-                    }
-                },
-
-                ls: {
-                    use_ls_colors: true,
-                    clickable_links: true,
                 },
 
                 rm: {
@@ -116,7 +99,6 @@
             grep = "rg";
             j = "zellij";
             hd = "hunk diff";
-            bt = "btop";
             ds = "devenv shell";
 
             # Safety

@@ -65,7 +65,7 @@
 		};
 	};
 
-	outputs = { self, nixpkgs, home-manager, lanzaboote, ... }@inputs: {
+	outputs = { nixpkgs, home-manager, lanzaboote, ... }@inputs: {
 		nixosConfigurations = {
 			"nixos" = nixpkgs.lib.nixosSystem {
 				specialArgs = {
@@ -78,13 +78,11 @@
 
 					lanzaboote.nixosModules.lanzaboote
 
-					({ pkgs, lib, ... }: {
+					({ pkgs, ... }: {
 
 						environment.systemPackages = [
 							pkgs.sbctl
 						];
-
-						boot.loader.systemd-boot.enable = lib.mkForce false;
 
 						boot.lanzaboote = {
 							enable = true;

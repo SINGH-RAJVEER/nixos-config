@@ -79,6 +79,7 @@ in
 {
 	programs.helix = {
 		enable = true;
+		package = pkgs.evil-helix;
 
 		extraPackages = with pkgs; [
 			# LSP servers
@@ -119,14 +120,11 @@ in
 
 			editor = {
 				line-number = "relative";
-				mouse = true;
 				cursorline = true;
 				scrolloff = 10;
-				idle-timeout = 250;
 				auto-format = false;
 				default-yank-register = "+";
 				end-of-line-diagnostics = "hint";
-				gutters = [ "diagnostics" "spacer" "line-numbers" "spacer" "diff" ];
 
 				cursor-shape = {
 					insert = "bar";
@@ -138,17 +136,11 @@ in
 					git-ignore = false;
 				};
 
-				search = {
-					smart-case = true;
-					wrap-around = true;
-				};
-
 				inline-diagnostics.cursor-line = "hint";
 
 				indent-guides.render = true;
 
 				lsp = {
-					display-messages = true;
 					display-progress-messages = true;
 				};
 
@@ -192,7 +184,6 @@ in
 		languages = {
 			language-server = {
 				basedpyright.config.basedpyright.analysis = {
-					autoImportCompletions = true;
 					diagnosticMode = "workspace";
 					typeCheckingMode = "standard";
 				};
@@ -215,31 +206,26 @@ in
 						{ name = "ruff"; except-features = [ "format" "hover" ]; }
 					];
 					formatter = { command = "black"; args = [ "-" "--quiet" ]; };
-					auto-format = false;
 				}
 				{
 					name = "javascript";
 					language-servers = webServers;
 					formatter = bunFormatter [ ];
-					auto-format = false;
 				}
 				{
 					name = "jsx";
 					language-servers = webServers;
 					formatter = bunFormatter [ ];
-					auto-format = false;
 				}
 				{
 					name = "typescript";
 					language-servers = webServers;
 					formatter = bunFormatter [ "--trailing-comma=none" ];
-					auto-format = false;
 				}
 				{
 					name = "tsx";
 					language-servers = webServers;
 					formatter = bunFormatter [ "--trailing-comma=none" ];
-					auto-format = false;
 				}
 				{
 					name = "json";
@@ -264,7 +250,6 @@ in
 				{
 					name = "lua";
 					formatter = { command = "stylua"; args = [ "-" ]; };
-					auto-format = false;
 				}
 				{
 					name = "rust";
@@ -273,12 +258,10 @@ in
 				{
 					name = "java";
 					formatter = { command = "google-java-format"; args = [ "-" ]; };
-					auto-format = false;
 				}
 				{
 					name = "nix";
 					formatter.command = "${nixFormatter}";
-					auto-format = false;
 				}
 				{ name = "bash"; }
 				{ name = "toml"; }

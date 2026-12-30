@@ -3,7 +3,6 @@
 		enable = true;
 		withNodeJs = true;
 		withPython3 = true;
-		withRuby = false;
 		sideloadInitLua = true;
 
 		extraPackages = with pkgs; [
@@ -40,7 +39,6 @@
 		];
 
 		extraPython3Packages = ps: with ps; [
-			pynvim
 			jupyter-client
 			nbformat
 		];

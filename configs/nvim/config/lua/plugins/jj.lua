@@ -9,9 +9,6 @@ return {
 			{ '<leader>gs', '<cmd>J status<cr>', desc = 'Jujutsu status' },
 			{ '<leader>gd', '<cmd>J diff<cr>', desc = 'Jujutsu diff' },
 		},
-		opts = {
-			diff = { backend = 'native' },
-			picker = { snacks = {} },
-		},
+		opts = {},
 	},
 }

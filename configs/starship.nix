@@ -7,10 +7,8 @@
 
   programs.starship = {
     enable = true;
-    enableNushellIntegration = true;
 
     settings = {
-      add_newline = true;
       command_timeout = 1000;
 
       format = ''
@@ -74,12 +72,6 @@
         success_symbol = "[➜](bold green)";
         error_symbol = "[✗](bold red)";
       };
-
-      git_branch.disabled = true;
-      git_status.disabled = true;
-      git_commit.disabled = true;
-      git_state.disabled = true;
-      git_metrics.disabled = true;
     };
   };
 }

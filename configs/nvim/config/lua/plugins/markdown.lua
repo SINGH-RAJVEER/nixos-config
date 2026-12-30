@@ -19,13 +19,7 @@ return {
 		build = 'npm ci',
 		dependencies = { '3rd/image.nvim' },
 		config = function()
-			require('pele').setup {
-				debounce = 300,
-				width = 80,
-				height = 24,
-				filetypes = { 'markdown' },
-				node = 'node',
-			}
+			require('pele').setup()
 		end,
 		keys = {
 			{ '<leader>tM', '<cmd>PeleToggle<CR>', ft = 'markdown', desc = 'Toggle Mermaid previews' },

@@ -20,7 +20,6 @@ input {
     }
 
     mouse {
-        scroll-factor 1
         accel-profile "flat"
     }
 
@@ -146,7 +145,7 @@ binds {
     Ctrl+Shift+2 { screenshot-screen; }
     Ctrl+Shift+3 { screenshot-window; }
 
-    Mod+Escape allow-inhibiting=false { toggle-keyboard-shortcuts-inhibit; }
+    Mod+Escape { toggle-keyboard-shortcuts-inhibit; }
 
     Mod+Shift+E { quit; }
     Ctrl+Alt+Delete { quit; }
@@ -160,14 +159,14 @@ output "eDP-1" {
     mode "2560x1600@240.000"
     scale 1
     position x=0 y=0
-    variable-refresh-rate
+	variable-refresh-rate
 }
 
 output "eDP-2" {
     mode "2560x1600@240.000"
     scale 1
     position x=0 y=0
-    variable-refresh-rate
+	variable-refresh-rate
 }
 
 // layout
@@ -190,14 +189,9 @@ layout {
     focus-ring {
         off
     }
-
-    border {
-        off
-    }
 }
 
 spawn-at-startup "noctalia"
-spawn-at-startup "dbus-update-activation-environment" "--systemd" "DISPLAY" "WAYLAND_DISPLAY" "XDG_CURRENT_DESKTOP"
 
 hotkey-overlay {
     skip-at-startup
@@ -208,7 +202,6 @@ prefer-no-csd
 screenshot-path "~/Pictures/Screenshots/%Y-%m-%d %H-%M-%S.png"
 
 window-rule {
-    geometry-corner-radius 0
     clip-to-geometry true
 }
 

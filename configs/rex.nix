@@ -9,8 +9,6 @@
         enableDefaultConfig = false;
     };
 
-    programs.rex.enable = true;
-
     services.rex = {
         enable = true;
         tailscale.enable = true;

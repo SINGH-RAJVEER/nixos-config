@@ -9,6 +9,20 @@
             experimental-features = [ "nix-command" "flakes" ];
             auto-optimise-store = true;
             trusted-users = [ "@wheel" ];
+            substituters = [
+                "https://cache.numtide.com"
+                "https://limwa.cachix.org"
+                "https://nixbox.cachix.org"
+                "https://noxios.cachix.org"
+                "https://sonora.cachix.org"
+            ];
+            trusted-public-keys = [
+                "niks3.numtide.com-1:DTx8wZduET09hRmMtKdQDxNNthLQETkc/yaX7M4qK0g="
+                "limwa.cachix.org-1:W5n83EB/Sx7gd4XMc7hpSK6uDYzOd6ac8aMQ+Ye4i00="
+                "nixbox.cachix.org-1:aAlStGW7Q18EIEW91Ql9Iebuu/MsyXC/WKg/TlOxn0A="
+                "noxios.cachix.org-1:sDINeeBObCrgzbHv5/VcgY/hkoNHRli9j44F+fbU9LE="
+                "sonora.cachix.org-1:qbPeDsvZPbwUWHpQS5Oe0bjz5oHAVscHem+MCzwrc9Q="
+            ];
             max-jobs = 3;
             cores = 6;
         };

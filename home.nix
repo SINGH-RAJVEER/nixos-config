@@ -19,7 +19,7 @@
             inputs.zen-browser.packages."${pkgs.stdenv.hostPlatform.system}".default
             bat
             brightnessctl
-			devenv
+			inputs.nixpkgs-fixed.legacyPackages.${pkgs.stdenv.hostPlatform.system}.devenv
             exfatprogs
             fd
             fzf
@@ -27,7 +27,7 @@
             git-lfs
             hunk
             jujutsu
-			mission-center
+			inputs.nixpkgs-fixed.legacyPackages.${pkgs.stdenv.hostPlatform.system}.mission-center
             mpv
             noctalia
             obsidian

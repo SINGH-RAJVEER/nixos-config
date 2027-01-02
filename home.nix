@@ -55,6 +55,7 @@
             inputs.nixbox.packages.${pkgs.stdenv.hostPlatform.system}.nixbox-cli-nightly # github:SINGH-RAJVEER/nixbox
             inputs.sonora.packages.${pkgs.stdenv.hostPlatform.system}.sonora # github:sonorahq/sonora
 			inputs.ardia.packages.${pkgs.stdenv.hostPlatform.system}.default # github:ardia-browser/ardia
+			lmstudio
         ];
         sessionVariables = {
             RUST_SRC_PATH = "${pkgs.rustPlatform.rustLibSrc}";
@@ -113,13 +114,9 @@
     };
 
     programs = {
-        zoxide = {
-            enable = true;
-        };
+        zoxide.enable = true;
 
-        carapace = {
-            enable = true;
-        };
+        carapace.enable = true;
 
         direnv = {
             enable = true;
